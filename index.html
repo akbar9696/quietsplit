@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QuietSplit — Private splits &amp; creator payouts with AnomaPay</title>
+<meta name="description" content="Split a bill or pay your team without putting amounts and relationships on public display. An educational AnomaPay demo for the BNB Chain Privacy Hackathon.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="hero">
+  <p class="eyebrow">BNB Chain Privacy Hackathon · AnomaPay track</p>
+  <h1>Your paycheck is public.<br><span>It doesn't have to be.</span></h1>
+  <p class="sub">QuietSplit turns two everyday money moments — splitting a bill and paying collaborators — into private payment requests, and shows exactly what a shielded AnomaPay transfer hides.</p>
+  <div class="badges"><span>Demo mode</span><span>No wallet</span><span>No real funds</span><span>Works offline</span></div>
+</header>
+
+<main>
+<section class="card" id="split">
+  <h2>1 · Split a bill, quietly</h2>
+  <p>Three friends, one dinner. On a public chain, everyone can see who paid whom and how much — forever. Try the split, then flip the visibility switch.</p>
+  <label>Total bill (USD) <input id="total" type="number" min="0" step="0.01" value="90"></label>
+  <label>People <input id="people" type="number" min="2" max="12" step="1" value="3"></label>
+  <button id="splitBtn">Split it</button>
+  <div class="toggle" role="group" aria-label="Visibility mode">
+    <button id="modePublic" class="on">Public transfer</button>
+    <button id="modeShielded">Shielded (AnomaPay)</button>
+  </div>
+  <div id="splitOut" class="out" aria-live="polite"></div>
+</section>
+
+<section class="card" id="payouts">
+  <h2>2 · Pay your team in one private batch</h2>
+  <p>Creators and small teams get paid in public: sponsors, editors and rivals can all read the amounts. Anoma's App SDK supports multi-receiver transfers in a single atomic transaction — one batch, no public price list.</p>
+  <div id="rows"></div>
+  <button id="addRow">+ Add person</button>
+  <button id="batchBtn" class="primary">Preview private batch</button>
+  <div id="batchOut" class="out" aria-live="polite"></div>
+</section>
+
+<section class="card" id="leak">
+  <h2>3 · Privacy-leak check (60 seconds)</h2>
+  <p>Tick what sounds like you. This runs locally — nothing is sent anywhere.</p>
+  <label class="check"><input type="checkbox" data-leak="reuseAddress"> I reuse one wallet address for everything</label>
+  <label class="check"><input type="checkbox" data-leak="postTxHash"> I post transaction links or screenshots publicly</label>
+  <label class="check"><input type="checkbox" data-leak="publicSalaryWallet"> My income lands in a wallet people can find</label>
+  <label class="check"><input type="checkbox" data-leak="sameWalletEverything"> Salary, trading and payments share one wallet</label>
+  <label class="check"><input type="checkbox" data-leak="shareScreenshots"> I share balance screenshots</label>
+  <button id="leakBtn" class="primary">Check my exposure</button>
+  <div id="leakOut" class="out" aria-live="polite"></div>
+</section>
+
+<section class="card" id="how">
+  <h2>How AnomaPay makes this private</h2>
+  <ol class="steps">
+    <li><strong>Shield (mint).</strong> Deposit ERC-20 tokens from an EVM wallet into the shielded pool; you receive a private resource encrypted to your keys.</li>
+    <li><strong>Send (transfer).</strong> Move value shielded-to-shielded to a receiver's Pay Address. Per Anoma docs, neither the amount nor the parties are visible on-chain.</li>
+    <li><strong>Unshield (burn).</strong> Withdraw back to any EVM wallet when you actually want public money again.</li>
+  </ol>
+  <p class="note"><strong>Honest status:</strong> this page is a working educational prototype. It does not connect a wallet or move funds. A live version integrates <code>@anomaorg/anoma-app-sdk</code> (<code>TransferBuilder</code>, <code>TransferBackendClient</code>, multi-receiver <code>addReceiver</code>) and needs AnomaPay backend/indexer access issued by Heliax, as the official docs state. See <code>docs/INTEGRATION.md</code> in the repo.</p>
+</section>
+</main>
+
+<footer>QuietSplit · Built for the AnomaPay “Onchain Privacy Made Easy” track · Privacy is not hiding crime — it is not publishing your salary.</footer>
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
