@@ -1,0 +1,23 @@
+:root{--bg:#0b0e14;--card:#141a26;--ink:#f2f5fa;--muted:#9fb0c3;--accent:#f0b90b;--ok:#2ecc71;--bad:#ff6b6b}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+.hero{max-width:880px;margin:0 auto;padding:64px 20px 24px;text-align:center}
+.eyebrow{color:var(--accent);text-transform:uppercase;letter-spacing:.14em;font-size:.8rem;font-weight:700}
+h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.08;margin:.3em 0}h1 span{color:var(--accent)}
+.sub{color:var(--muted);max-width:640px;margin:0 auto}
+.badges{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.badges span{border:1px solid #2a3648;border-radius:999px;padding:4px 12px;font-size:.85rem;color:var(--muted)}
+main{max-width:880px;margin:0 auto;padding:12px 20px 40px;display:grid;gap:20px}
+.card{background:var(--card);border:1px solid #22304a;border-radius:16px;padding:24px}
+.card p{color:var(--muted)}label{display:block;margin:10px 0;color:var(--muted)}
+input[type=number],input[type=text]{background:#0d1320;color:var(--ink);border:1px solid #2a3648;border-radius:8px;padding:9px 11px;margin-left:8px;max-width:180px}
+button{background:#1d2940;color:var(--ink);border:1px solid #33465f;border-radius:10px;padding:10px 16px;cursor:pointer;font-weight:600;margin:6px 6px 6px 0}
+button:hover{border-color:var(--accent)}button.primary{background:var(--accent);color:#111;border-color:var(--accent)}
+.toggle{display:flex;gap:0;margin-top:14px}.toggle button{border-radius:0;margin:0}.toggle button:first-child{border-radius:10px 0 0 10px}.toggle button:last-child{border-radius:0 10px 10px 0}
+.toggle button.on{background:var(--accent);color:#111}
+.out{margin-top:16px;background:#0d1320;border:1px dashed #33465f;border-radius:12px;padding:16px;min-height:56px}
+.out:empty{display:none}.row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #1d2940}
+.seen{color:var(--bad);font-weight:700}.hidden{color:var(--ok);font-weight:700}
+.check{display:block}.steps li{margin:10px 0;color:var(--muted)}.steps strong{color:var(--ink)}
+.note{font-size:.92rem}code{background:#0d1320;padding:1px 6px;border-radius:6px}
+footer{text-align:center;color:var(--muted);padding:28px 20px 44px;font-size:.92rem}
+.payrow{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.payrow input{margin-left:0}
