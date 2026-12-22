@@ -1,0 +1,1 @@
+{"description":"Private splits & creator payouts with AnomaPay — educational demo for the BNB Chain Privacy Hackathon","license":"MIT","name":"quietsplit","private":true,"scripts":{"start":"npx --yes serve .","test":"node test/logic.test.js"},"version":"0.1.0"}
